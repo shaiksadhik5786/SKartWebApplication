@@ -1,0 +1,199 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f7fc;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  background: #222;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.nav-links {
+  margin-top: 0.5rem;
+}
+
+.nav-links .nav-btn {
+  margin: 0 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.nav-links .nav-btn:hover,
+.nav-links .nav-btn.active {
+  color: #00c6ff;
+}
+
+/* Form Section */
+.form-section {
+  max-width: 600px;
+  margin: 2rem auto;
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  animation: fadeInUp 0.8s ease;
+}
+
+.form-section h2 {
+  margin-bottom: 1rem;
+  color: #0077cc;
+  text-align: center;
+}
+
+.form-section label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: bold;
+  color: #444;
+}
+
+.form-section input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-section input:focus {
+  border-color: #0077cc;
+  box-shadow: 0 0 5px rgba(0,119,204,0.5);
+  outline: none;
+}
+
+.form-section button {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  background: #0077cc;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.form-section button:hover {
+  background: #005fa3;
+  transform: scale(1.05);
+}
+
+/* Product List */
+.product-list {
+  max-width: 900px;
+  margin: 2rem auto;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  animation: fadeInUp 1s ease;
+}
+
+.product-list h2 {
+  margin-bottom: 1rem;
+  color: #0077cc;
+  text-align: center;
+}
+
+.product-list table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.product-list th, .product-list td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+.product-list th {
+  background: #0077cc;
+  color: white;
+}
+
+.product-list tr:hover {
+  background: #f0f8ff;
+  transition: background 0.3s ease;
+}
+
+.product-list img {
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.product-list img:hover {
+  transform: scale(1.1);
+}
+
+/* Action Buttons */
+.product-list button {
+  margin: 0 5px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.product-list button:hover {
+  transform: scale(1.05);
+}
+
+.product-list button:nth-child(1) {
+  background: #ffc107;
+  color: #222;
+}
+
+.product-list button:nth-child(1):hover {
+  background: #e0a800;
+}
+
+.product-list button:nth-child(2) {
+  background: #dc3545;
+  color: white;
+}
+
+.product-list button:nth-child(2):hover {
+  background: #b02a37;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 1rem;
+  background: #222;
+  color: white;
+  margin-top: auto;
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.2);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome to Scart App</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Background */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Container */
+    .container {
+      text-align: center;
+      background: #fff;
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    /* Heading */
+    h2 {
+      margin-bottom: 2rem;
+      color: #333;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: 1px;
+      animation: slideDown 1s ease;
+    }
+
+    /* Buttons */
+    button {
+      margin: 0 1rem;
+      padding: 1rem 2.5rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff512f, #dd2476);
+      color: #fff;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      background: linear-gradient(135deg, #dd2476, #ff512f);
+    }
+
+    /* Button ripple animation */
+    button::after {
+      content: "";
+      position: absolute;
+      background: rgba(255,255,255,0.3);
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: -100%;
+      transform: skewX(-20deg);
+      transition: left 0.5s ease;
+    }
+
+    button:hover::after {
+      left: 100%;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome to Scart App</h2>
+    <button onclick="window.location.href='html/login.html'">Login</button>
+    <button onclick="window.location.href='html/register.html'">Register</button>
+  </div>
+</body>
+</html>

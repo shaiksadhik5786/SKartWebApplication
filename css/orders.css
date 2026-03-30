@@ -1,0 +1,139 @@
+/* General Page Styling */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #f9f9f9, #fffde7); /* soft yellow gradient */
+  margin: 0;
+  padding: 20px;
+}
+
+.store-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #ff9800; /* orange accent */
+  margin-bottom: 30px;
+  animation: slideInDown 1s ease;
+}
+
+/* Orders Container */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* Product Card */
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  width: 280px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.8s ease;
+}
+
+.product-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Product Image */
+.product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  background-color: #fafafa;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.product-info {
+  padding: 15px;
+  text-align: center;
+}
+
+.product-title {
+  font-size: 1.2rem;
+  color: #e65100; /* deep orange */
+  margin-bottom: 8px;
+}
+
+.product-details {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.product-price {
+  font-size: 1.1rem;
+  color: #d32f2f; /* red accent for price */
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+/* Order Status */
+.order-status {
+  font-size: 0.95rem;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+/* Confirmed status */
+.order-status.confirmed {
+  color: #388e3c; /* green */
+}
+
+/* Canceled status */
+.order-status.canceled {
+  color: #f44336; /* red */
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Cancel Button */
+.btn-cancel {
+  background: #ff9800;
+  color: #fff;
+}
+
+.btn-cancel:hover {
+  background: #f57c00;
+  transform: translateY(-3px);
+}
+
+/* Remove Button */
+.btn-remove {
+  background: #f44336;
+  color: #fff;
+}
+
+.btn-remove:hover {
+  background: #e53935;
+  transform: translateY(-3px);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInDown {
+  from { opacity: 0; transform: translateY(-50px); }
+  to { opacity: 1; transform: translateY(0); }
+}

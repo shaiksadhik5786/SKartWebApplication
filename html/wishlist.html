@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Wishlist</title>
+  <link rel="stylesheet" href="../css/wishlist.css">
+  <!-- Add Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <h1 class="store-title">My Wishlist</h1>
+  <div id="wishlist-container" class="container"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+      const container = document.getElementById("wishlist-container");
+
+      function renderWishlist() {
+        container.innerHTML = ""; // clear old content
+
+        if (wishlist.length === 0) {
+          container.innerHTML = "<p>Your wishlist is empty.</p>";
+        } else {
+          wishlist.forEach((item, index) => {
+            const card = document.createElement("div");
+            card.classList.add("product-card");
+            card.innerHTML = `
+              <img src="${item.image}" alt="${item.title}" class="product-image">
+              <div class="product-info">
+                <h2 class="product-title">${item.title}</h2>
+                <p class="product-details">${item.details}</p>
+                <p class="product-price">${item.price}</p>
+                <div class="buttons">
+                  <span class="love-symbol"><i class="fas fa-heart"></i></span>
+                  <button class="btn btn-remove">Remove</button>
+                </div>
+              </div>
+            `;
+
+            // Attach remove functionality
+            card.querySelector(".btn-remove").addEventListener("click", function() {
+              wishlist.splice(index, 1); // remove item
+              localStorage.setItem("wishlist", JSON.stringify(wishlist));
+              renderWishlist(); // re-render
+            });
+
+            // Attach love symbol functionality (optional toggle)
+            card.querySelector(".love-symbol").addEventListener("click", function() {
+              this.classList.toggle("active");
+              // Example: toggle filled/outline heart
+              const icon = this.querySelector("i");
+              if (icon.classList.contains("fas")) {
+                icon.classList.remove("fas");
+                icon.classList.add("far"); // outline heart
+              } else {
+                icon.classList.remove("far");
+                icon.classList.add("fas"); // filled heart
+              }
+            });
+
+            container.appendChild(card);
+          });
+        }
+      }
+
+      renderWishlist();
+    });
+  </script>
+</body>
+</html>

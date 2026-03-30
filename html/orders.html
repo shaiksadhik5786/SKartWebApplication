@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Orders</title>
+  <link rel="stylesheet" href="../css/orders.css">
+</head>
+<body>
+  <h1 class="store-title">My Orders</h1>
+  <div id="orders-container" class="container"></div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    const container = document.getElementById("orders-container");
+
+    function renderOrders() {
+      container.innerHTML = "";
+
+      if (orders.length === 0) {
+        container.innerHTML = "<p>You have no orders yet.</p>";
+      } else {
+        orders.forEach((item, index) => {
+          const card = document.createElement("div");
+          card.classList.add("product-card");
+          card.innerHTML = `
+            <img src="${item.image}" alt="${item.productName}" class="product-image">
+            <div class="product-info">
+              <h2 class="product-title">${item.productName}</h2>
+              <p class="product-details">${item.productDetails}</p>
+              <p class="product-price">${item.productPrice}</p>
+              <p class="order-status">Status: ${item.status || "Confirmed"}</p>
+              <div class="buttons">
+                <button class="btn btn-cancel">Cancel Order</button>
+                <button class="btn btn-remove">Remove</button>
+              </div>
+            </div>
+          `;
+
+          // Cancel order
+          card.querySelector(".btn-cancel").addEventListener("click", function() {
+            orders[index].status = "Canceled";
+            localStorage.setItem("orders", JSON.stringify(orders));
+            renderOrders(); // refresh UI
+          });
+
+          // Remove order
+          card.querySelector(".btn-remove").addEventListener("click", function() {
+            orders.splice(index, 1);
+            localStorage.setItem("orders", JSON.stringify(orders));
+            renderOrders();
+          });
+
+          container.appendChild(card);
+        });
+      }
+    }
+
+    renderOrders();
+  });
+</script>
+
+</body>
+</html>

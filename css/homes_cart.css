@@ -1,0 +1,375 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #222;
+  color: #fff;
+  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ff9800;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+}
+
+.search-bar input {
+  padding: 8px;
+  border-radius: 4px;
+  border: none;
+  outline: none;
+}
+
+.search-bar button {
+  margin-left: 8px;
+  padding: 8px 12px;
+  background: #ff9800;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.search-bar button:hover {
+  transform: scale(1.1);
+}
+
+/* Navigation */
+.nav-links {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-btn {
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.nav-btn:hover {
+  background: #ff9800;
+  transform: translateY(-2px);
+}
+
+/* Product Section */
+.dashboard-container {
+  padding: 30px;
+}
+
+.section-title {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Product Grid (works for both static and dynamic) */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* Static Product Card */
+.product-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 360px; /* fixed height for uniformity */
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* Static Product Image */
+.product-image {
+  width: 100%;
+  height: 200px;       /* consistent height */
+  object-fit: contain; /* keeps full image visible */
+  background-color: #f9f9f9;
+  padding: 10px;
+  box-sizing: border-box;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.05);
+}
+
+/* Static Product Info */
+.product-title {
+  font-size: 18px;
+  margin: 10px;
+  color: #222;
+  flex-grow: 1; /* pushes price down */
+}
+
+.product-price {
+  font-size: 16px;
+  margin: 0 10px 15px;
+  color: #444;
+}
+
+.offer {
+  color: #ff9800;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+/* Buttons for static products */
+.btn-wishlist, .btn-cart, .btn-order {
+  margin: 5px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.btn-wishlist { background: #ffc107; }
+.btn-cart { background: #28a745; color: white; }
+.btn-order { background: #0077cc; color: white; }
+
+.btn-wishlist:hover { background: #e0a800; }
+.btn-cart:hover { background: #218838; }
+.btn-order:hover { background: #005fa3; }
+
+/* ========================= */
+/* Dynamic Product Card Only */
+/* ========================= */
+#product-grid .product-card {
+  width: 260px;
+  height: auto; /* let content define height */
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+#product-grid .product-card:hover {
+  transform: translateY(-5px);
+}
+
+#product-grid .product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  background-color: #f9f9f9;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+#product-grid .product-info {
+  padding: 15px;
+}
+
+#product-grid .product-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0 0 8px;
+  color: #222;
+}
+
+#product-grid .product-details {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+#product-grid .product-price {
+  font-size: 16px;
+  color: #388e3c;
+  margin-bottom: 15px;
+}
+
+#product-grid .offer {
+  background: #ff5722;
+  color: #fff;
+  font-size: 13px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  margin-left: 8px;
+}
+
+#product-grid .buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+#product-grid .btn {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+#product-grid .btn-wishlist {
+  background: #ff4081;
+  color: #fff;
+}
+
+#product-grid .btn-wishlist:hover {
+  background: #e91e63;
+}
+
+#product-grid .btn-cart {
+  background: #1976d2;
+  color: #fff;
+}
+
+#product-grid .btn-cart:hover {
+  background: #0d47a1;
+}
+
+#product-grid .btn-order {
+  background: #fbc02d;
+  color: #000;
+}
+
+#product-grid .btn-order:hover {
+  background: #f57f17;
+}
+
+/* Promo + Slideshow Layout */
+.promo-slideshow {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  margin: 20px;
+  gap: 20px;
+}
+
+.promo-block {
+  flex: 1;
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+  color: #fff;
+  padding: 40px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.promo-block h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.promo-block p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.highlight {
+  font-weight: bold;
+  font-size: 22px;
+}
+
+.promo-btn {
+  background: #fff;
+  color: #ff5722;
+  padding: 12px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.promo-btn:hover {
+  background: #ffe0b2;
+  transform: scale(1.05);
+}
+
+/* Slideshow */
+.slideshow-container {
+  flex: 1;
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #f9f9f9;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 8px;
+}
+
+.fade {
+  animation-name: fade;
+  animation-duration: 1s;
+}
+
+@keyframes fade {
+  from { opacity: 0.4 }
+  to { opacity: 1 }
+}
+
+/* Footer */
+.footer {
+  background: #222;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  margin-top: auto; /* ensures footer stays at bottom */
+}
+
+.footer-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.footer p {
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+.logo-text {
+  color: #ff9800;
+  font-weight: bold;
+}
+
+.footer .copyright {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #aaa;
+}
